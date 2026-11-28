@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PolyGlot Studio — Luyện Ngôn Ngữ Thông Dụng 4 Kỹ Năng</title>
+<style>
+  :root {
+    --bg: #070c16;
+    --card: #111a2e;
+    --card-2: #0a101d;
+    --border: #243554;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --mint: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 14px 14px 64px;
+  }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .brand-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--cyan);
+  }
+  .brand-sub {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .profile-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  input[type="text"], input[type="password"], textarea, select {
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid #304469;
+    background: var(--card-2);
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+  }
+  input[type="text"], input[type="password"], select {
+    height: 40px;
+  }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 600px) {
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .stat-card small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .stat-card strong {
+    display: block;
+    font-size: 16px;
+    color: var(--amber);
+    margin-top: 2px;
+  }
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 720px) {
+    .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+  }
+  .nav-btn {
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #cbd5e1;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .nav-btn.active {
+    background: var(--cyan);
+    color: #06131f;
+    border-color: var(--cyan);
+  }
+  .tab-panel {
+    display: none;
+  }
+  .tab-panel.active {
+    display: block;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 14px;
+  }
+  @media (max-width: 820px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+  .btn {
+    height: 40px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    touch-action: manipulation;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-sm { height: 34px; padding: 0 10px; font-size: 12px; border-radius: 8px; }
+  .btn-cyan { background: var(--cyan); color: #06131f; }
+  .btn-mint { background: var(--mint); color: #052318; }
+  .btn-amber { background: var(--amber); color: #241703; }
+  .btn-rose { background: var(--rose); color: #290710; }
+  .btn-dark { background: #1a2740; color: var(--text); border: 1px solid #304469; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px; }
+
+  .phrase-card {
+    background: var(--card-2);
+    border: 1px solid #1f3152;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .phrase-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .target-text {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--cyan);
+    margin: 4px 0 2px;
+  }
+  .ipa-text {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--amber);
+  }
+  .meaning-text {
+    font-size: 14px;
+    color: #e2e8f0;
+    margin-top: 4px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #172744;
+    color: var(--mint);
+  }
+  .log-box {
+    margin-top: 10px;
+    background: var(--card-2);
+    border: 1px solid #1b2a46;
+    border-radius: 10px;
+    padding: 10px 12px;
+    min-height: 44px;
+    font-size: 13px;
+    color: #cbd5e1;
+    word-break: break-word;
+  }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    display: none;
+  }
+  .feedback.ok { display: block; background: #064e3b; border: 1px solid var(--mint); color: #ecfdf5; }
+  .feedback.warn { display: block; background: #451a03; border: 1px solid var(--amber); color: #fef3c7; }
+
+  .reading-box {
+    background: var(--card-2);
+    border: 1px solid #253a61;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .reading-passage {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #f1f5f9;
+    background: #070d19;
+    border: 1px solid #1b2c4a;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 10px 0;
+  }
+  .q-item {
+    background: var(--card-2);
+    border: 1px solid #1f3152;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .q-opt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 4px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .banner {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #064e3b;
+    border: 1px solid var(--mint);
+    color: #ecfdf5;
+    display: none;
+  }
+  .timer-center { text-align: center; }
+  .prompt-box {
+    margin: 10px auto 14px;
+    max-width: 680px;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--card-2);
+    border: 1px solid #1f3152;
+    font-size: 16px;
+    color: var(--amber);
+    font-weight: 700;
+  }
+  .clock-big {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 54px;
+    font-weight: 800;
+    margin: 10px 0;
+  }
+  .clock-big.running { color: var(--mint); }
+
+  #lockOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(7, 12, 22, 0.96);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .lock-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    max-width: 360px;
+    width: 100%;
+    text-align: center;
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    z-index: 9998;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: #065f46;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+    display: none;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  }
+
+  .hung-logo-wrap {
+    margin: 0 auto 14px;
+    padding: 14px 16px 12px;
+    border-radius: 16px;
+    background: radial-gradient(circle at 50% 20%, rgba(30, 64, 175, 0.28), rgba(7, 12, 22, 0.98) 72%);
+    border: 1px solid rgba(96, 165, 250, 0.34);
+    box-shadow: 0 14px 32px rgba(2, 6, 23, 0.8), 0 0 24px rgba(37, 99, 235, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+  .hung-logo-stage {
+    position: relative;
+    width: 100%;
+    height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 10px 16px rgba(2, 6, 23, 0.92)) drop-shadow(0 0 14px rgba(37, 99, 235, 0.65));
+  }
+  .hung-logo-svg {
+    width: 264px;
+    height: 78px;
+    overflow: visible;
+  }
+
+  /* PPTX-style Dissolve: smooth cross-fade + subtle scale & light bloom between rainbow mosaic and royal blue logo */
+  .hung-dissolve-rainbow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pptxDissolveRainbow 3.8s ease-in-out infinite;
+  }
+  @keyframes pptxDissolveRainbow {
+    0% {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    16%, 36% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    58%, 100% {
+      opacity: 0;
+      transform: scale(1.03);
+    }
+  }
+
+  .hung-dissolve-blue {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pptxDissolveBlue 3.8s ease-in-out infinite;
+  }
+  @keyframes pptxDissolveBlue {
+    0%, 34% {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    56%, 84% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    96%, 100% {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  .hung-spark {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pptxDissolveSpark 3.8s ease-in-out infinite;
+  }
+  .hung-spark.s1 { animation-delay: 0.05s; }
+  .hung-spark.s2 { animation-delay: 0.14s; }
+  .hung-spark.s3 { animation-delay: 0.22s; }
+  .hung-spark.s4 { animation-delay: 0.30s; }
+  .hung-spark.s5 { animation-delay: 0.38s; }
+  .hung-spark.s6 { animation-delay: 0.46s; }
+
+  @keyframes pptxDissolveSpark {
+    0%, 10% { opacity: 0; transform: scale(0.45); }
+    24%, 44% { opacity: 0.92; transform: scale(1.08); }
+    64%, 100% { opacity: 0; transform: scale(0.65); }
+  }
+
+  .hung-shadow-bar {
+    width: 174px;
+    height: 10px;
+    margin: 2px auto 0;
+    border-radius: 999px;
+    background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.65) 0%, rgba(2, 6, 23, 0.92) 56%, transparent 80%);
+    filter: blur(2.5px);
+    animation: pptxShadowDissolve 3.8s ease-in-out infinite;
+  }
+  @keyframes pptxShadowDissolve {
+    0% { opacity: 0.35; transform: scaleX(0.8); }
+    30% { opacity: 0.72; transform: scaleX(0.96); }
+    60%, 84% { opacity: 1; transform: scaleX(1.08); }
+    100% { opacity: 0.35; transform: scaleX(0.8); }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="lockOverlay">
+  <div class="lock-card">
+    <div class="hung-logo-wrap" aria-label="Logo Hùng">
+      <div class="hung-logo-stage">
+        <svg class="hung-logo-svg" viewBox="0 0 264 78" role="img" aria-label="Hùng">
+          <defs>
+            <linearGradient id="hungRainbowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff4d6d"/>
+              <stop offset="22%" stop-color="#ff9e00"/>
+              <stop offset="44%" stop-color="#ffd166"/>
+              <stop offset="66%" stop-color="#06d6a0"/>
+              <stop offset="84%" stop-color="#3a86ff"/>
+              <stop offset="100%" stop-color="#c77dff"/>
+            </linearGradient>
+            <linearGradient id="hungBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#93c5fd"/>
+              <stop offset="45%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#1d4ed8"/>
+            </linearGradient>
+            <linearGradient id="hungRimGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#2563eb" stop-opacity="0.25"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Dissolve layer 1: Rainbow mosaic tiles blending into HÙNG -->
+          <g class="hung-dissolve-rainbow">
+            <text x="132" y="59" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="56" letter-spacing="4" fill="url(#hungRainbowGrad)" stroke="#0b152b" stroke-width="2" paint-order="stroke fill">HÙNG</text>
+            <rect class="hung-spark s1" x="28" y="12" width="12" height="12" rx="3" fill="#ff9e00"/>
+            <rect class="hung-spark s2" x="78" y="6" width="10" height="10" rx="2" fill="#ffd166"/>
+            <rect class="hung-spark s3" x="134" y="8" width="12" height="12" rx="3" fill="#06d6a0"/>
+            <rect class="hung-spark s4" x="192" y="10" width="11" height="11" rx="3" fill="#3a86ff"/>
+            <rect class="hung-spark s5" x="54" y="62" width="10" height="10" rx="2" fill="#ff4d6d"/>
+            <rect class="hung-spark s6" x="214" y="58" width="12" height="12" rx="3" fill="#c77dff"/>
+          </g>
+
+          <!-- Dissolve layer 2: Smoothly dissolved into deep/bright blue with soft shadow -->
+          <g class="hung-dissolve-blue">
+            <text x="132" y="62" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="56" letter-spacing="4" fill="rgba(2, 6, 23, 0.9)">HÙNG</text>
+            <text x="132" y="59" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="56" letter-spacing="4" fill="url(#hungBlueGrad)" stroke="url(#hungRimGrad)" stroke-width="1.6" paint-order="stroke fill">HÙNG</text>
+          </g>
+        </svg>
+      </div>
+      <div class="hung-shadow-bar"></div>
+    </div>
+    <h2 style="margin:0 0 6px;color:var(--cyan);">PolyGlot Studio</h2>
+    <p style="margin:0 0 14px;font-size:13px;color:var(--muted);">Nhập mật khẩu truy cập phòng luyện ngôn ngữ</p>
+    <input id="txtPass" type="password" placeholder="Nhập mật khẩu..." style="width:100%;margin-bottom:10px;">
+    <button type="button" id="btnUnlock" class="btn btn-cyan" style="width:100%;">Mở khóa</button>
+    <div id="lblPassMsg" style="margin-top:8px;font-size:12px;color:var(--rose);"></div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="topbar">
+    <div>
+      <h1 class="brand-title">PolyGlot Studio</h1>
+      <p class="brand-sub">Luyện Phát Âm, Đọc Hiểu, Viết &amp; Nghe chép chính tả cho 8 ngôn ngữ thông dụng</p>
+    </div>
+    <div class="profile-controls">
+      <select id="selLang" style="width:165px;">
+        <option value="en">Tiếng Anh (English)</option>
+        <option value="zh">Tiếng Trung (中文)</option>
+        <option value="ja">Tiếng Nhật (日本語)</option>
+        <option value="ko">Tiếng Hàn (한국어)</option>
+        <option value="fr">Tiếng Pháp (Français)</option>
+        <option value="de">Tiếng Đức (Deutsch)</option>
+        <option value="es">Tiếng Tây Ban Nha (Español)</option>
+        <option value="vi">Tiếng Việt</option>
+      </select>
+      <input id="txtUserName" type="text" placeholder="Tên học viên..." style="width:130px;">
+      <button type="button" id="btnSaveUser" class="btn btn-mint btn-sm">Lưu</button>
+      <select id="selUser" style="width:115px;"></select>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><small>Ngôn ngữ đang học</small><strong id="stLang">Tiếng Anh</strong></div>
+    <div class="stat-card"><small>Điểm đọc hiểu</small><strong id="stRead">-</strong></div>
+    <div class="stat-card"><small>Bài viết &amp; nghe xong</small><strong id="stWrite">0/5</strong></div>
+    <div class="stat-card"><small>Kỷ lục phản xạ</small><strong id="stBest">-</strong></div>
+  </div>
+
+  <div class="nav-tabs" id="navTabs">
+    <button type="button" class="nav-btn active" data-tab="pron">1. Phát âm &amp; Nói</button>
+    <button type="button" class="nav-btn" data-tab="read">2. Đọc hiểu</button>
+    <button type="button" class="nav-btn" data-tab="write">3. Viết &amp; Nghe</button>
+    <button type="button" class="nav-btn" data-tab="quiz">4. Trắc nghiệm</button>
+    <button type="button" class="nav-btn" data-tab="sprint">5. Tốc độ phản xạ</button>
+  </div>
+
+  <!-- TAB 1: PRONUNCIATION & SPEAKING -->
+  <div id="tab-pron" class="tab-panel active">
+    <div class="two-col">
+      <div class="card">
+        <div class="phrase-top">
+          <div>
+            <strong style="color:var(--cyan);">KHO MẪU PHÁT ÂM THÔNG DỤNG</strong>
+            <div style="font-size:12px;color:var(--muted);">Nghe phát âm chuẩn, đọc to và tự chấm độ khớp giọng nói</div>
+          </div>
+          <select id="selTopic" style="width:140px;">
+            <option value="all">Tất cả chủ đề</option>
+            <option value="greeting">Chào hỏi</option>
+            <option value="travel">Di chuyển</option>
+            <option value="daily">Sinh hoạt</option>
+          </select>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <label style="font-size:12px;color:var(--muted);">Tốc độ đọc:
+            <select id="selRate" style="height:34px;margin-left:4px;">
+              <option value="0.75">Chậm (0.75x)</option>
+              <option value="1" selected>Chuẩn (1.0x)</option>
+              <option value="1.2">Nhanh (1.2x)</option>
+            </select>
+          </label>
+          <span id="lblVoiceInfo" class="badge">Đang kiểm tra giọng đọc...</span>
+        </div>
+        <div id="phraseList" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <strong>PHÒNG LUYỆN PHÁT ÂM &amp; NHẬN DIỆN GIỌNG</strong>
+        <p style="margin:4px 0 10px;font-size:12px;color:var(--muted);">Chọn một mẫu bên trái hoặc nhập câu bất kỳ để nghe và luyện đọc nhại.</p>
+        <div class="reading-box">
+          <small style="color:var(--muted);">Câu mục tiêu hiện tại:</small>
+          <div id="lblActivePhrase" class="target-text">Hello, how are you today?</div>
+          <div id="lblActiveIpa" class="ipa-text">/həˈloʊ haʊ ər ju təˈdeɪ/</div>
+          <div id="lblActiveMeaning" class="meaning-text">Xin chào, hôm nay bạn khỏe không?</div>
+        </div>
+        <div class="grid-2">
+          <button type="button" id="btnSpeakActive" class="btn btn-cyan">Nghe phát âm</button>
+          <button type="button" id="btnSpeakSlow" class="btn btn-dark">Nghe chậm</button>
+          <button type="button" id="btnRecordSpeak" class="btn btn-mint">Bắt đầu nói (Mic)</button>
+          <button type="button" id="btnNextPhrase" class="btn btn-amber">Mẫu tiếp theo</button>
+        </div>
+        <div style="margin-top:12px;">
+          <small style="color:var(--muted);">Kết quả thu âm / tự nhập từ bạn đọc:</small>
+          <input id="txtSpokenCheck" type="text" placeholder="Giọng nói từ mic sẽ hiện ở đây (hoặc gõ thử)..." style="width:100%;margin-top:4px;">
+          <button type="button" id="btnCheckPron" class="btn btn-sm btn-mint" style="margin-top:8px;">Chấm độ khớp phát âm</button>
+        </div>
+        <div id="pronFeedback" class="feedback"></div>
+        <div id="lblPronHistory" class="log-box">Chưa có lượt luyện nói nào.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: READING COMPREHENSION -->
+  <div id="tab-read" class="tab-panel">
+    <div class="card">
+      <div class="phrase-top">
+        <div>
+          <h2 style="margin:0;font-size:18px;color:var(--cyan);">Luyện Đọc Hiểu Song Ngữ</h2>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">Nghe đọc toàn đoạn, bật/tắt bản dịch tiếng Việt khi cần và trả lời câu hỏi đọc hiểu.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btnReadPassage" class="btn btn-sm btn-cyan">Nghe đọc đoạn văn</button>
+          <button type="button" id="btnToggleTrans" class="btn btn-sm btn-dark">Hiện / Ẩn dịch Việt</button>
+        </div>
+      </div>
+      <div id="readingContainer" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: WRITING & LISTENING DICTATION -->
+  <div id="tab-write" class="tab-panel">
+    <div class="card">
+      <div class="phrase-top">
+        <div>
+          <h2 style="margin:0;font-size:18px;color:var(--mint);">Luyện Viết &amp; Nghe Chép Chính Tả (5 Bài)</h2>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">Nghe âm thanh hoặc đọc nghĩa tiếng Việt, sau đó gõ lại câu chuẩn ở ngôn ngữ đang học.</p>
+        </div>
+        <span id="lblWriteProgress" class="badge">Hoàn thành: 0 / 5 bài</span>
+      </div>
+      <div id="writingContainer" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: QUIZ -->
+  <div id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <h2 style="margin:0 0 4px;font-size:18px;color:var(--cyan);">Kiểm Tra Tổng Hợp Từ Vựng &amp; Cấu Trúc</h2>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">Chọn đáp án đúng cho từng câu hỏi của ngôn ngữ hiện tại rồi bấm nộp bài.</p>
+      <div id="quizContainer"></div>
+      <div class="grid-2" style="max-width:440px;">
+        <button type="button" id="btnGradeQuiz" class="btn btn-mint">Nộp bài &amp; Chấm điểm</button>
+        <button type="button" id="btnResetQuiz" class="btn btn-dark">Làm lại</button>
+      </div>
+      <div id="quizBanner" class="banner"></div>
+    </div>
+  </div>
+
+  <!-- TAB 5: SPEED SPRINT -->
+  <div id="tab-sprint" class="tab-panel">
+    <div class="card timer-center">
+      <strong style="font-size:12px;color:var(--muted);">LUYỆN PHẢN XẠ DỊCH &amp; ĐỌC NHANH</strong>
+      <div id="lblSprintPrompt" class="prompt-box">Xin chào, hôm nay bạn khỏe không?</div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button type="button" id="btnNewSprint" class="btn btn-dark">Đổi câu khác</button>
+        <button type="button" id="btnHearSprint" class="btn btn-amber">Nghe đáp án chuẩn</button>
+        <button type="button" id="btnSprintToggle" class="btn btn-mint">Bắt đầu / Ghi nhận lượt</button>
+      </div>
+      <div id="lblSprintClock" class="clock-big">0.00</div>
+      <div id="lblSprintAnswer" class="log-box" style="max-width:680px;margin:0 auto 12px;text-align:center;color:var(--cyan);font-weight:700;">Nhấn "Nghe đáp án chuẩn" để xem &amp; nghe câu đích</div>
+      <div style="font-weight:700;font-size:14px;">
+        <span style="color:var(--mint);margin:0 10px;" id="lblSprintBest">Nhanh nhất: -</span>
+        <span style="margin:0 10px;" id="lblSprintCount">Số lượt: 0</span>
+      </div>
+      <div id="lblSprintHistory" class="log-box" style="max-width:680px;margin:12px auto 0;text-align:left;">Chưa có lượt phản xạ nào.</div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+(function() {
+  var PASSCODE = "laguages_train";
+
+  var LANGS = {
+    en: {
+      name: "Tiếng Anh",
+      bcp47: "en-US",
+      phrases: [
+        { id: "p1", topic: "greeting", target: "Hello, how are you today?", ipa: "/həˈloʊ haʊ ər ju təˈdeɪ/", vi: "Xin chào, hôm nay bạn khỏe không?" },
+        { id: "p2", topic: "greeting", target: "Nice to meet you.", ipa: "/naɪs tu miːt ju/", vi: "Rất vui được gặp bạn." },
+        { id: "p3", topic: "travel", target: "Where is the nearest train station?", ipa: "/wer ɪz ðə ˈnɪrɪst treɪn ˈsteɪʃən/", vi: "Nhà ga gần nhất ở đâu?" },
+        { id: "p4", topic: "travel", target: "How much does this ticket cost?", ipa: "/haʊ mʌtʃ dʌz ðɪs ˈtɪkɪt kɒst/", vi: "Vé này giá bao nhiêu?" },
+        { id: "p5", topic: "daily", target: "I would like a cup of coffee, please.", ipa: "/aɪ wʊd laɪk ə kʌp əv ˈkɒfi pliːz/", vi: "Cho tôi một tách cà phê, làm ơn." },
+        { id: "p6", topic: "daily", target: "Can you speak more slowly?", ipa: "/kæn ju spiːk mɔːr ˈsloʊli/", vi: "Bạn có thể nói chậm hơn không?" }
+      ],
+      reading: {
+        title: "A Morning Walk in the City",
+        text: "Every morning, Linh walks to the park near her apartment. She listens to a short podcast while practicing new vocabulary. At seven o'clock, she stops by a small bakery to buy fresh bread and tea before starting work.",
+        vi: "Mỗi sáng, Linh đi bộ ra công viên gần căn hộ của cô ấy. Cô nghe một podcast ngắn trong khi luyện từ vựng mới. Lúc bảy giờ, cô ghé một tiệm bánh nhỏ để mua bánh mì tươi và trà trước khi bắt đầu làm việc.",
+        questions: [
+          { q: "1. Where does Linh walk every morning?", opts: ["To the supermarket", "To the park near her apartment", "To the airport", "To the library"], ans: 1 },
+          { q: "2. What does she do while walking?", opts: ["She sleeps", "She listens to a short podcast", "She rides a bicycle", "She writes letters"], ans: 1 },
+          { q: "3. What does she buy at seven o'clock?", opts: ["Fresh bread and tea", "Books and pens", "Fruit and milk", "Tickets"], ans: 0 }
+        ]
+      },
+      writing: [
+        { id: "w1", promptVi: "Viết câu: 'Good morning, everyone.'", answer: "Good morning, everyone." },
+        { id: "w2", promptVi: "Nghe & viết câu: 'I am learning a new language.'", answer: "I am learning a new language." },
+        { id: "w3", promptVi: "Nghe & viết câu: 'Thank you for your help.'", answer: "Thank you for your help." },
+        { id: "w4", promptVi: "Nghe & viết câu: 'See you tomorrow.'", answer: "See you tomorrow." },
+        { id: "w5", promptVi: "Nghe & viết câu: 'Where do you live?'", answer: "Where do you live?" }
+      ],
+      quiz: [
+        { q: "1. 'Thank you' có nghĩa tiếng Việt là gì?", opts: ["Tạm biệt", "Cảm ơn", "Xin lỗi", "Chúc ngủ ngon"], ans: 1 },
+        { q: "2. Câu nào hỏi 'Bạn tên là gì?'", opts: ["What is your name?", "Where are you from?", "How old are you?", "What time is it?"], ans: 0 },
+        { q: "3. Từ nào nghĩa là 'nước uống'?", opts: ["Bread", "Water", "House", "Book"], ans: 1 },
+        { q: "4. 'See you later' dùng khi nào?", opts: ["Khi chào tạm biệt và hẹn gặp lại", "Khi mới thức dậy", "Khi gọi món ăn", "Khi cảm ơn"], ans: 0 }
+      ]
+    },
+    zh: {
+      name: "Tiếng Trung",
+      bcp47: "zh-CN",
+      phrases: [
+        { id: "p1", topic: "greeting", target: "你好，你今天好吗？", ipa: "Nǐ hǎo, nǐ jīntiān hǎo ma?", vi: "Xin chào, hôm nay bạn khỏe không?" },
+        { id: "p2", topic: "greeting", target: "很高兴认识你。", ipa: "Hěn gāoxìng rènshi nǐ.", vi: "Rất vui được làm quen với bạn." },
+        { id: "p3", topic: "travel", target: "地铁站在哪里？", ipa: "Dìtiě zhàn zài nǎlǐ?", vi: "Ga tàu điện ngầm ở đâu?" },
+        { id: "p4", topic: "travel", target: "这个多少钱？", ipa: "Zhège duōshao qián?", vi: "Cái này bao nhiêu tiền?" },
+        { id: "p5", topic: "daily", target: "我要一杯茶。", ipa: "Wǒ yào yì bēi chá.", vi: "Tôi muốn một ly trà." },
+        { id: "p6", topic: "daily", target: "请你说慢一点。", ipa: "Qǐng nǐ shuō màn yìdiǎn.", vi: "Xin bạn nói chậm một chút." }
+      ],
+      reading: {
+        title: "在学校学习汉语",
+        text: "王明每天上午去教室学习汉语。他喜欢听录音练习发音，也喜欢写汉字。下午他常常和朋友一起喝茶、聊天。",
+        vi: "Vương Minh mỗi sáng đến lớp học tiếng Trung. Anh ấy thích nghe ghi âm luyện phát âm và cũng thích viết chữ Hán. Buổi chiều anh thường cùng bạn bè uống trà và trò chuyện.",
+        questions: [
+          { q: "1. 王明每天上午去哪里？", opts: ["去商店", "去教室学习汉语", "去火车站", "去医院"], ans: 1 },
+          { q: "2. 他喜欢练习什么？", opts: ["练习发音和写汉字", "练习游泳", "练习开车", "练习做饭"], ans: 0 },
+          { q: "3. 下午他和朋友做什么？", opts: ["睡觉", "喝茶、聊天", "买衣服", "看电影"], ans: 1 }
+        ]
+      },
+      writing: [
+        { id: "w1", promptVi: "Viết câu chào: '你好！'", answer: "你好！" },
+        { id: "w2", promptVi: "Nghe & viết: '谢谢你。'", answer: "谢谢你。" },
+        { id: "w3", promptVi: "Nghe & viết: '我是学生。'", answer: "我是学生。" },
+        { id: "w4", promptVi: "Nghe & viết: '再见！'", answer: "再见！" },
+        { id: "w5", promptVi: "Nghe & viết: '我爱你。'", answer: "我爱你。" }
+      ],
+      quiz: [
+        { q: "1. '谢谢' nghĩa là gì?", opts: ["Cảm ơn", "Xin chào", "Tạm biệt", "Không có gì"], ans: 0 },
+        { q: "2. '再见' dùng khi nào?", opts: ["Khi chào tạm biệt", "Khi hỏi giá", "Khi gọi đồ ăn", "Khi cảm ơn"], ans: 0 },
+        { q: "3. '多少钱' nghĩa là gì?", opts: ["Ở đâu?", "Bao nhiêu tiền?", "Khi nào?", "Ai vậy?"], ans: 1 },
+        { q: "4. '水' nghĩa là gì?", opts: ["Cơm", "Nước", "Trà", "Sách"], ans: 1 }
+      ]
+    },
+    ja: {
+      name: "Tiếng Nhật",
+      bcp47: "ja-JP",
+      phrases: [
+        { id: "p1", topic: "greeting", target: "おはようございます。", ipa: "Ohayō gozaimasu.", vi: "Chào buổi sáng." },
+        { id: "p2", topic: "greeting", target: "はじめまして。", ipa: "Hajimemashite.", vi: "Rất vui được làm quen (lần đầu gặp)." },
+        { id: "p3", topic: "travel", target: "駅はどこですか？", ipa: "Eki wa doko desu ka?", vi: "Nhà ga ở đâu?" },
+        { id: "p4", topic: "travel", target: "これはいくらですか？", ipa: "Kore wa ikura desu ka?", vi: "Cái này bao nhiêu tiền?" },
+        { id: "p5", topic: "daily", target: "水をください。", ipa: "Mizu o kudasai.", vi: "Cho tôi xin nước." },
+        { id: "p6", topic: "daily", target: "もう少しゆっくり話してください。", ipa: "Mō sukoshi yukkuri hanashite kudasai.", vi: "Hãy nói chậm thêm một chút." }
+      ],
+      reading: {
+        title: "毎日の日本語の勉強",
+        text: "ケンさんは毎晩日本語を勉強します。単語を声に出して読み、ノートに書きます。日曜日は友達と公園へ行きます。",
+        vi: "Ken mỗi tối đều học tiếng Nhật. Anh đọc to từ vựng và viết vào vở. Chủ nhật anh đi công viên cùng bạn.",
+        questions: [
+          { q: "1. ケンさんはいつ日本語を勉強しますか？", opts: ["毎晩", "毎朝", "毎週火曜日", "夜中"], ans: 0 },
+          { q: "2. 単語をどうやって練習しますか？", opts: ["声に出して読み、書く", "歌う", "寝る", "走る"], ans: 0 },
+          { q: "3. 日曜日はどこへ行きますか？", opts: ["病院", "公園", "銀行", "空港"], ans: 1 }
+        ]
+      },
+      writing: [
+        { id: "w1", promptVi: "Viết câu chào: 'こんにちは。'", answer: "こんにちは。" },
+        { id: "w2", promptVi: "Nghe & viết: 'ありがとうございます。'", answer: "ありがとうございます。" },
+        { id: "w3", promptVi: "Nghe & viết: 'すみません。'", answer: "すみません。" },
+        { id: "w4", promptVi: "Nghe & viết: 'さようなら。'", answer: "さようなら。" },
+        { id: "w5", promptVi: "Nghe & viết: 'はい、わかりました。'", answer: "はい、わかりました。" }
+      ],
+      quiz: [
+        { q: "1. 'ありがとう' nghĩa là gì?", opts: ["Cảm ơn", "Xin lỗi", "Chào buổi sáng", "Tạm biệt"], ans: 0 },
+        { q: "2. 'いくらですか' dùng để hỏi gì?", opts: ["Giá tiền", "Thời gian", "Tên gọi", "Thời tiết"], ans: 0 },
+        { q: "3. 'すみません' nghĩa là gì?", opts: ["Xin lỗi / Làm phiền", "Chúc ngon miệng", "Hẹn gặp lại", "Tuyệt vời"], ans: 0 },
+        { q: "4. '水' (mizu) nghĩa là gì?", opts: ["Nước", "Lửa", "Gió", "Đất"], ans: 0 }
+      ]
+    },
+    ko: {
+      name: "Tiếng Hàn",
+      bcp47: "ko-KR",
+      phrases: [
+        { id: "p1", topic: "greeting", target: "안녕하세요, 오늘 어떠세요?", ipa: "Annyeonghaseyo, oneul eotteoseyo?", vi: "Xin chào, hôm nay bạn thế nào?" },
+        { id: "p2", topic: "greeting", target: "만나서 반갑습니다.", ipa: "Mannaseo bangapseumnida.", vi: "Rất vui được gặp bạn." },
+        { id: "p3", topic: "travel", target: "지하철역이 어디예요?", ipa: "Jihacheolyeogi eodiyeyo?", vi: "Ga tàu điện ngầm ở đâu vậy?" },
+        { id: "p4", topic: "travel", target: "이거 얼마예요?", ipa: "Igeo eolmayeyo?", vi: "Cái này bao nhiêu tiền?" },
+        { id: "p5", topic: "daily", target: "물 좀 주세요.", ipa: "Mul jom juseyo.", vi: "Cho mình xin chút nước." },
+        { id: "p6", topic: "daily", target: "천천히 말씀해 주세요.", ipa: "Cheoncheonhi malsseumhae juseyo.", vi: "Xin hãy nói chậm lại." }
+      ],
+      reading: {
+        title: "한국어 공부 습관",
+        text: "지훈이는 매일 한국어를 공부합니다. 소리 내어 발음을 연습하고 공책에 문장을 씁니다. 주말에는 카페에서 친구와 이야기합니다.",
+        vi: "Jihoon học tiếng Hàn mỗi ngày. Bạn ấy luyện phát âm to tiếng và viết câu vào vở. Cuối tuần bạn trò chuyện với bạn ở quán cà phê.",
+        questions: [
+          { q: "1. 지훈이는 매일 무엇을 공부해요?", opts: ["한국어", "수학", "음악", "요리"], ans: 0 },
+          { q: "2. 어떻게 연습해요?", opts: ["소리 내어 발음하고 씁니다", "춤을 춥니다", "자전거를 탑니다", "그림을 그립니다"], ans: 0 },
+          { q: "3. 주말에 어디에 가요?", opts: ["카페", "학교", "시장", "극장"], ans: 0 }
+        ]
+      },
+      writing: [
+        { id: "w1", promptVi: "Viết câu chào: '안녕하세요.'", answer: "안녕하세요." },
+        { id: "w2", promptVi: "Nghe & viết: '감사합니다.'", answer: "감사합니다." },
+        { id: "w3", promptVi: "Nghe & viết: '죄송합니다.'", answer: "죄송합니다." },
+        { id: "w4", promptVi: "Nghe & viết: '안녕히 가세요.'", answer: "안녕히 가세요." },
+        { id: "w5", promptVi: "Nghe & viết: '네, 알겠습니다.'", answer: "네, 알겠습니다." }
+      ],
+      quiz: [
+        { q: "1. '감사합니다' nghĩa là gì?", opts: ["Cảm ơn", "Xin chào", "Tạm biệt", "Hẹn gặp lại"], ans: 0 },
+        { q: "2. '얼마예요?' dùng để hỏi gì?", opts: ["Bao nhiêu tiền?", "Mấy giờ rồi?", "Tên gì?", "Đi đâu?"], ans: 0 },
+        { q: "3. '물' nghĩa là gì?", opts: ["Nước", "Cơm", "Bánh", "Trà"], ans: 0 },
+        { q: "4. '안녕하세요' dùng khi nào?", opts: ["Chào hỏi lịch sự", "Cảm ơn", "Xin lỗi", "Chúc mừng"], ans: 0 }
+      ]
+    },
+    fr: {
+      name: "Tiếng Pháp",
+      bcp47: "fr-FR",
+      phrases: [
+        { id: "p1", topic: "greeting", target: "Bonjour, comment allez-vous ?", ipa: "/bɔ̃.ʒuʁ kɔ.mɑ̃.t‿a.le.vu/", vi: "Xin chào, bạn có khỏe không?" },
+        { id: "p2", topic: "greeting", target: "Enchanté de vous rencontrer.", ipa: "/ɑ̃.ʃɑ̃.te də vu ʁɑ̃.kɔ̃.tʁe/", vi: "Rất hân hạnh được gặp bạn." },
+        { id: "p3", topic: "travel", target: "Où est la gare la plus proche ?", ipa: "/u ɛ la ɡaʁ la ply pʁɔʃ/", vi: "Nhà ga gần nhất ở đâu?" },
+        { id: "p4", topic: "travel", target: "Combien coûte ce billet ?", ipa: "/kɔ̃.bjɛ̃ kut sə bi.jɛ/", vi: "Vé này giá bao nhiêu?" },
+        { id: "p5", topic: "daily", target: "Je voudrais un café, s'il vous plaît.", ipa: "/ʒə vu.dʁɛ ɛ̃ ka.fe sil vu plɛ/", vi: "Tôi muốn một ly cà phê, làm ơn." },
+        { id: "p6", topic: "daily", target: "Pouvez-vous parler plus lentement ?", ipa: "/pu.ve vu paʁ.le ply lɑ̃.təmɑ̃/", vi: "Bạn có thể nói chậm hơn không?" }
+      ],
+      reading: {
+        title: "Une journée à Lyon",
+        text: "Marc aime se promener le matin le long de la rivière. Il écoute de la musique et apprend de nouveaux mots. À midi, il mange une salade dans un petit restaurant.",
+        vi: "Marc thích đi dạo buổi sáng dọc theo bờ sông. Anh nghe nhạc và học từ vựng mới. Vào buổi trưa, anh ăn salad trong một quán ăn nhỏ.",
+        questions: [
+          { q: "1. Quand Marc aime-t-il se promener ?", opts: ["Le matin", "La nuit", "En hiver", "Jamais"], ans: 0 },
+          { q: "2. Que fait-il en marchant ?", opts: ["Il écoute de la musique et apprend des mots", "Il dort", "Il conduit", "Il cuisine"], ans: 0 },
+          { q: "3. Où mange-t-il à midi ?", opts: ["Dans un petit restaurant", "À l'aéroport", "À la banque", "Au cinéma"], ans: 0 }
+        ]
+      },
+      writing: [
+        { id: "w1", promptVi: "Viết câu chào: 'Bonjour tout le monde.'", answer: "Bonjour tout le monde." },
+        { id: "w2", promptVi: "Nghe & viết: 'Merci beaucoup.'", answer: "Merci beaucoup." },
+        { id: "w3", promptVi: "Nghe & viết: 'Je m'appelle Paul.'", answer: "Je m'appelle Paul." },
+        { id: "w4", promptVi: "Nghe & viết: 'Au revoir.'", answer: "Au revoir." },
+        { id: "w5", promptVi: "Nghe & viết: 'Très bien.'", answer: "Très bien." }
+      ],
+      quiz: [
+        { q: "1. 'Merci' nghĩa là gì?", opts: ["Cảm ơn", "Tạm biệt", "Xin chào", "Không"], ans: 0 },
+        { q: "2. 'Au revoir' nghĩa là gì?", opts: ["Tạm biệt", "Cảm ơn", "Xin lỗi", "Vâng"], ans: 0 },
+        { q: "3. 'Eau' nghĩa là gì?", opts: ["Nước", "Bánh mì", "Sữa", "Trà"], ans: 0 },
+        { q: "4. 'Bonjour' dùng khi nào?", opts: ["Chào ban ngày", "Chào lúc đi ngủ", "Khi cảm ơn", "Khi xin lỗi"], ans: 0 }
+      ]
+    },
+    de: {
+      name: "Tiếng Đức",
+      bcp47: "de-DE",
+      phrases: [
+        { id: "p1", topic: "greeting", target: "Guten Tag, wie geht es Ihnen?", ipa: "/ˈɡuːtn̩ taːk viː ɡeːt ɛs ˈiːnən/", vi: "Xin chào, bạn khỏe không?" },
+        { id: "p2", topic: "greeting", target: "Freut mich, Sie kennenzulernen.", ipa: "/fʁɔʏt mɪç ziː ˈkɛnəntsuˌlɛʁnən/", vi: "Rất vui được làm quen với bạn." },
+        { id: "p3", topic: "travel", target: "Wo ist der nächste Bahnhof?", ipa: "/voː ɪst deːɐ̯ ˈnɛːkstə ˈbaːnhoːf/", vi: "Nhà ga gần nhất ở đâu?" },
+        { id: "p4", topic: "travel", target: "Wie viel kostet diese Fahrkarte?", ipa: "/viː fiːl ˈkɔstət ˈdiːzə ˈfaːɐ̯ˌkaʁtə/", vi: "Vé này giá bao nhiêu?" },
+        { id: "p5", topic: "daily", target: "Ich hätte gern einen Kaffee, bitte.", ipa: "/ɪç ˈhɛtə ɡɛʁn ˈaɪ̯nən ˈkafə ˈbɪtə/", vi: "Cho tôi một ly cà phê, làm ơn." },
+        { id: "p6", topic: "daily", target: "Können Sie bitte langsamer sprechen?", ipa: "/ˈkœnən ziː ˈbɪtə ˈlaŋzamɐ ˈʃpʁɛçn̩/", vi: "Bạn có thể nói chậm hơn không?" }
+      ],
+      reading: {
+        title: "Deutsch lernen jeden Tag",
+        text: "Anna lernt jeden Morgen ein paar neue Wörter. Sie hört kurze Gespräche und schreibt eigene Sätze. Am Abend liest sie ein Buch.",
+        vi: "Anna học vài từ mới mỗi sáng. Cô nghe các đoạn hội thoại ngắn và tự viết câu. Buổi tối cô đọc một cuốn sách.",
+        questions: [
+          { q: "1. Wann lernt Anna neue Wörter?", opts: ["Jeden Morgen", "Nie", "Nur im Sommer", "Um Mitternacht"], ans: 0 },
+          { q: "2. Was schreibt sie?", opts: ["Eigene Sätze", "Einen Brief an den König", "Rechnungen", "Nichts"], ans: 0 },
+          { q: "3. Was macht sie am Abend?", opts: ["Sie liest ein Buch", "Sie schwimmt", "Sie fährt Zug", "Sie schläft sofort"], ans: 0 }
+        ]
+      },
+      writing: [
+        { id: "w1", promptVi: "Viết câu chào: 'Guten Morgen.'", answer: "Guten Morgen." },
+        { id: "w2", promptVi: "Nghe & viết: 'Vielen Dank.'", answer: "Vielen Dank." },
+        { id: "w3", promptVi: "Nghe & viết: 'Auf Wiedersehen.'", answer: "Auf Wiedersehen." },
+        { id: "w4", promptVi: "Nghe & viết: 'Bitte schön.'", answer: "Bitte schön." },
+        { id: "w5", promptVi: "Nghe & viết: 'Ich verstehe.'", answer: "Ich verstehe." }
+      ],
+      quiz: [
+        { q: "1. 'Danke' nghĩa là gì?", opts: ["Cảm ơn", "Xin chào", "Tạm biệt", "Xin lỗi"], ans: 0 },
+        { q: "2. 'Wasser' nghĩa là gì?", opts: ["Nước", "Bánh mì", "Cà phê", "Sách"], ans: 0 },
+        { q: "3. 'Auf Wiedersehen' nghĩa là gì?", opts: ["Tạm biệt", "Chào buổi sáng", "Cảm ơn", "Vâng"], ans: 0 },
+        { q: "4. 'Wie viel kostet das?' hỏi điều gì?", opts: ["Giá cả", "Giờ giấc", "Địa chỉ", "Tên"], ans: 0 }
+      ]
+    },
+    es: {
+      name: "Tiếng Tây Ban Nha",
+      bcp47: "es-ES",
+      phrases: [
+        { id: "p1", topic: "greeting", target: "Hola, ¿cómo estás hoy?", ipa: "/ˈo.la ˈko.mo esˈtas oj/", vi: "Xin chào, hôm nay bạn thế nào?" },
+        { id: "p2", topic: "greeting", target: "Mucho gusto en conocerte.", ipa: "/ˈmu.tʃo ˈɡus.to en ko.noˈθeɾ.te/", vi: "Rất vui được gặp bạn." },
+        { id: "p3", topic: "travel", target: "¿Dónde está la estación de tren?", ipa: "/ˈdon.de esˈta la es.taˈθjon de tɾen/", vi: "Nhà ga ở đâu?" },
+        { id: "p4", topic: "travel", target: "¿Cuánto cuesta este boleto?", ipa: "/ˈkwan.to ˈkwes.ta ˈes.te boˈle.to/", vi: "Vé này giá bao nhiêu?" },
+        { id: "p5", topic: "daily", target: "Quiero un café, por favor.", ipa: "/ˈkje.ɾo un kaˈfe poɾ faˈβoɾ/", vi: "Tôi muốn một ly cà phê, làm ơn." },
+        { id: "p6", topic: "daily", target: "¿Puedes hablar más despacio?", ipa: "/ˈpwe.ðes aˈβlaɾ mas desˈpa.θjo/", vi: "Bạn có thể nói chậm hơn không?" }
+      ],
+      reading: {
+        title: "Estudiar español cada día",
+        text: "Sofía practica español todas las tardes. Escucha audios cortos, repite en voz alta y escribe frases nuevas. Los sábados pasea por el centro.",
+        vi: "Sofía luyện tiếng Tây Ban Nha mỗi chiều. Cô nghe các đoạn âm thanh ngắn, lặp lại to tiếng và viết những câu mới. Thứ bảy cô đi dạo quanh trung tâm.",
+        questions: [
+          { q: "1. ¿Cuándo practica Sofía español?", opts: ["Todas las tardes", "Solo en enero", "Nunca", "A medianoche"], ans: 0 },
+          { q: "2. ¿Qué hace con los audios cortos?", opts: ["Los escucha y repite en voz alta", "Los borra", "Los vende", "Los ignora"], ans: 0 },
+          { q: "3. ¿Qué hace los sábados?", opts: ["Pasea por el centro", "Trabaja en el banco", "Viaja a la luna", "Duerme todo el día"], ans: 0 }
+        ]
+      },
+      writing: [
+        { id: "w1", promptVi: "Viết câu chào: 'Hola, buenos días.'", answer: "Hola, buenos días." },
+        { id: "w2", promptVi: "Nghe & viết: 'Muchas gracias.'", answer: "Muchas gracias." },
+        { id: "w3", promptVi: "Nghe & viết: 'Hasta luego.'", answer: "Hasta luego." },
+        { id: "w4", promptVi: "Nghe & viết: 'Por favor.'", answer: "Por favor." },
+        { id: "w5", promptVi: "Nghe & viết: 'No entiendo.'", answer: "No entiendo." }
+      ],
+      quiz: [
+        { q: "1. 'Gracias' nghĩa là gì?", opts: ["Cảm ơn", "Xin chào", "Tạm biệt", "Xin lỗi"], ans: 0 },
+        { q: "2. 'Agua' nghĩa là gì?", opts: ["Nước", "Cơm", "Bánh", "Trà"], ans: 0 },
+        { q: "3. 'Hasta luego' nghĩa là gì?", opts: ["Hẹn gặp lại", "Cảm ơn", "Chào buổi sáng", "Bao nhiêu"], ans: 0 },
+        { q: "4. '¿Cuánto cuesta?' dùng để làm gì?", opts: ["Hỏi giá", "Hỏi đường", "Chào hỏi", "Cảm ơn"], ans: 0 }
+      ]
+    },
+    vi: {
+      name: "Tiếng Việt",
+      bcp47: "vi-VN",
+      phrases: [
+        { id: "p1", topic: "greeting", target: "Xin chào, hôm nay bạn khỏe không?", ipa: "/sin˧˧ caːw˨˩, hom˧˧ naj˧˧ baːn˧˨˧ xwɛ˧˩˧ xoŋ˧˧/", vi: "Câu chào hỏi thân thiện hằng ngày." },
+        { id: "p2", topic: "greeting", target: "Rất vui được làm quen với bạn.", ipa: "/zət˧˦ vuj˧˧ ɗɨək˧˨˧ laːm˨˩ kwen˧˧ vəːj˧˦ baːn˧˨˧/", vi: "Dùng khi gặp gỡ lần đầu." },
+        { id: "p3", topic: "travel", target: "Nhà ga gần nhất ở đâu?", ipa: "/ɲaː˨˩ ɡaː˧˧ ɡən˨˩ ɲət˧˦ ʔə˧˩˧ ɗəw˧˧/", vi: "Hỏi đường đến nhà ga." },
+        { id: "p4", topic: "travel", target: "Vé này giá bao nhiêu tiền?", ipa: "/vɛ˧˦ naːj˨˩ zaː˧˦ baːw˧˧ ɲiw˧˧ tiən˨˩/", vi: "Hỏi giá vé khi đi lại." },
+        { id: "p5", topic: "daily", target: "Cho tôi một ly cà phê đá.", ipa: "/cɔ˧˧ toj˧˧ mot˧˨˧ li˧˧ kaː˨˩ fe˧˧ ɗaː˧˦/", vi: "Gọi đồ uống quen thuộc." },
+        { id: "p6", topic: "daily", target: "Bạn nói chậm lại một chút nhé.", ipa: "/baːn˧˨˧ noj˧˦ cəm˧˨˧ laːj˧˨˧ mot˧˨˧ cut˧˦ ɲɛ˧˦/", vi: "Đề nghị người đối thoại nói chậm hơn." }
+      ],
+      reading: {
+        title: "Buổi sáng ở thành phố",
+        text: "Mỗi sáng, Minh dậy sớm tập thể dục quanh công viên. Sau đó, Minh ăn sáng với phở và uống một ly cà phê trước khi bắt đầu giờ làm việc.",
+        vi: "Đoạn văn ngắn mô tả thói quen buổi sáng lành mạnh và quen thuộc của người Việt.",
+        questions: [
+          { q: "1. Buổi sáng Minh làm gì đầu tiên?", opts: ["Tập thể dục quanh công viên", "Đi xem phim", "Đi mua sắm", "Ngủ tiếp"], ans: 0 },
+          { q: "2. Minh ăn sáng với món gì?", opts: ["Phở", "Bánh kem", "Kem lạnh", "Pizza"], ans: 0 },
+          { q: "3. Minh làm gì trước khi làm việc?", opts: ["Ăn sáng và uống cà phê", "Đi du lịch", "Rửa xe", "Đọc báo đêm"], ans: 0 }
+        ]
+      },
+      writing: [
+        { id: "w1", promptVi: "Viết câu chào: 'Chào buổi sáng.'", answer: "Chào buổi sáng." },
+        { id: "w2", promptVi: "Nghe & viết: 'Cảm ơn bạn nhiều.'", answer: "Cảm ơn bạn nhiều." },
+        { id: "w3", promptVi: "Nghe & viết: 'Hẹn gặp lại ngày mai.'", answer: "Hẹn gặp lại ngày mai." },
+        { id: "w4", promptVi: "Nghe & viết: 'Tôi đang học tiếng Việt.'", answer: "Tôi đang học tiếng Việt." },
+        { id: "w5", promptVi: "Nghe & viết: 'Chúc bạn một ngày tốt lành.'", answer: "Chúc bạn một ngày tốt lành." }
+      ],
+      quiz: [
+        { q: "1. Câu nào thể hiện sự cảm ơn?", opts: ["Cảm ơn bạn nhiều.", "Tạm biệt nhé.", "Mấy giờ rồi?", "Trời mưa to."], ans: 0 },
+        { q: "2. 'Hẹn gặp lại' thường dùng khi nào?", opts: ["Khi chia tay và hẹn gặp sau", "Khi mới bắt đầu bữa ăn", "Khi gọi điện báo thức", "Khi hỏi giá tiền"], ans: 0 },
+        { q: "3. Từ nào chỉ đồ uống?", opts: ["Cà phê", "Bánh mì", "Áo sơ mi", "Xe đạp"], ans: 0 },
+        { q: "4. Câu nào dùng để nhờ nói chậm lại?", opts: ["Nói chậm lại giúp mình nhé.", "Hôm nay trời đẹp.", "Nhà mình ở đây.", "Số điện thoại của bạn là gì?"], ans: 0 }
+      ]
+    }
+  };
+
+  var memState = {
+    unlocked: false,
+    lang: "en",
+    currentUser: "Học viên",
+    users: {}
+  };
+
+  var activePhraseIdx = 0;
+  var showTranslation = true;
+  var toastTimer = null;
+
+  function makeDefaultUser(name) {
+    return {
+      name: name,
+      readScoreByLang: {},
+      writeDoneByLang: {},
+      sprintTimesByLang: {}
+    };
+  }
+
+  function loadState() {
+    try {
+      if (window.localStorage) {
+        var raw = window.localStorage.getItem("polyglot_studio_v1");
+        if (raw) {
+          var p = JSON.parse(raw);
+          if (p && p.users) {
+            memState.users = p.users;
+            memState.currentUser = p.currentUser || "Học viên";
+            if (p.lang && LANGS[p.lang]) memState.lang = p.lang;
+          }
+        }
+      }
+    } catch (e) {}
+    memState.unlocked = false;
+    getCurrentUser();
+  }
+
+  function saveState() {
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem("polyglot_studio_v1", JSON.stringify({
+          lang: memState.lang,
+          currentUser: memState.currentUser,
+          users: memState.users
+        }));
+      }
+    } catch (e) {}
+  }
+
+  function getCurrentUser() {
+    var nm = (memState.currentUser || "Học viên").trim() || "Học viên";
+    if (!memState.users[nm]) memState.users[nm] = makeDefaultUser(nm);
+    memState.currentUser = nm;
+    return memState.users[nm];
+  }
+
+  function getLangPack() {
+    return LANGS[memState.lang] || LANGS.en;
+  }
+
+  function showToast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.style.display = "block";
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { el.style.display = "none"; }, 1900);
+  }
+
+  function speakText(text, customRate) {
+    if (!text) return;
+    if (!("speechSynthesis" in window)) {
+      showToast("Trình duyệt không hỗ trợ đọc tự động, hãy đọc theo phiên âm.");
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      var utter = new SpeechSynthesisUtterance(text);
+      var pack = getLangPack();
+      utter.lang = pack.bcp47;
+      var selRate = Number(document.getElementById("selRate").value) || 1;
+      utter.rate = customRate || selRate;
+
+      var voices = window.speechSynthesis.getVoices() || [];
+      var prefix = pack.bcp47.split("-")[0].toLowerCase();
+      var matched = null;
+      for (var i = 0; i < voices.length; i++) {
+        var vLang = (voices[i].lang || "").toLowerCase();
+        if (vLang === pack.bcp47.toLowerCase()) { matched = voices[i]; break; }
+        if (!matched && vLang.indexOf(prefix) === 0) matched = voices[i];
+      }
+      if (matched) utter.voice = matched;
+      window.speechSynthesis.speak(utter);
+    } catch (e) {
+      showToast("Không thể phát âm thanh lúc này.");
+    }
+  }
+
+  function updateVoiceBadge() {
+    var el = document.getElementById("lblVoiceInfo");
+    if (!("speechSynthesis" in window)) {
+      el.textContent = "Chế độ đọc văn bản & phiên âm";
+      return;
+    }
+    var pack = getLangPack();
+    var voices = window.speechSynthesis.getVoices() || [];
+    var prefix = pack.bcp47.split("-")[0].toLowerCase();
+    var found = false;
+    for (var i = 0; i < voices.length; i++) {
+      if (((voices[i].lang || "").toLowerCase()).indexOf(prefix) === 0) {
+        found = true;
+        break;
+      }
+    }
+    el.textContent = found ? ("Giọng đọc " + pack.name + " sẵn sàng") : ("Dùng phiên âm & mẫu chuẩn " + pack.name);
+  }
+
+  function switchTab(tabName) {
+    var btns = document.querySelectorAll("#navTabs .nav-btn");
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].getAttribute("data-tab") === tabName) btns[i].classList.add("active");
+      else btns[i].classList.remove("active");
+    }
+    var panels = document.querySelectorAll(".tab-panel");
+    for (var j = 0; j < panels.length; j++) {
+      if (panels[j].id === "tab-" + tabName) panels[j].classList.add("active");
+      else panels[j].classList.remove("active");
+    }
+  }
+
+  function normalizeForMatch(s) {
+    return (s || "")
+      .toLowerCase()
+      .replace(/[.,!?¿¡"'`~()[\]{}：。，！？、]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function similarityScore(a, b) {
+    var na = normalizeForMatch(a);
+    var nb = normalizeForMatch(b);
+    if (!na || !nb) return 0;
+    if (na === nb) return 100;
+    var wa = na.split(" ");
+    var wb = nb.split(" ");
+    var hits = 0;
+    for (var i = 0; i < wa.length; i++) {
+      if (wb.indexOf(wa[i]) !== -1) hits++;
+    }
+    return Math.round((hits / Math.max(wa.length, wb.length)) * 100);
+  }
+
+  function setActivePhrase(idx) {
+    var pack = getLangPack();
+    if (!pack.phrases.length) return;
+    activePhraseIdx = ((idx % pack.phrases.length) + pack.phrases.length) % pack.phrases.length;
+    var p = pack.phrases[activePhraseIdx];
+    document.getElementById("lblActivePhrase").textContent = p.target;
+    document.getElementById("lblActiveIpa").textContent = p.ipa;
+    document.getElementById("lblActiveMeaning").textContent = p.vi;
+  }
+
+  function renderPhrases() {
+    var pack = getLangPack();
+    var topic = document.getElementById("selTopic").value;
+    var listEl = document.getElementById("phraseList");
+    var html = "";
+    for (var i = 0; i < pack.phrases.length; i++) {
+      var p = pack.phrases[i];
+      if (topic !== "all" && p.topic !== topic) continue;
+      html +=
+        '<div class="phrase-card">' +
+          '<div class="phrase-top">' +
+            '<div>' +
+              '<div class="target-text">' + p.target + '</div>' +
+              '<div class="ipa-text">' + p.ipa + '</div>' +
+              '<div class="meaning-text">' + p.vi + '</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:6px;">' +
+              '<button type="button" class="btn btn-sm btn-cyan btn-play-row" data-idx="' + i + '">Nghe</button>' +
+              '<button type="button" class="btn btn-sm btn-dark btn-pick-row" data-idx="' + i + '">Luyện nói</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+    listEl.innerHTML = html;
+
+    var playBtns = listEl.querySelectorAll(".btn-play-row");
+    for (var j = 0; j < playBtns.length; j++) {
+      playBtns[j].addEventListener("click", function() {
+        var idx = Number(this.getAttribute("data-idx"));
+        setActivePhrase(idx);
+        speakText(pack.phrases[idx].target);
+      });
+    }
+
+    var pickBtns = listEl.querySelectorAll(".btn-pick-row");
+    for (var k = 0; k < pickBtns.length; k++) {
+      pickBtns[k].addEventListener("click", function() {
+        var idx = Number(this.getAttribute("data-idx"));
+        setActivePhrase(idx);
+        document.getElementById("pronFeedback").className = "feedback";
+        document.getElementById("pronFeedback").textContent = "";
+        showToast("Đã chọn mẫu để luyện nói");
+      });
+    }
+  }
+
+  function startSpeechRecognition() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      showToast("Trình duyệt chưa hỗ trợ thu âm trực tiếp; bạn có thể gõ câu vừa đọc để chấm.");
+      return;
+    }
+    try {
+      var rec = new SR();
+      rec.lang = getLangPack().bcp47;
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      showToast("Đang nghe giọng nói của bạn...");
+      rec.onresult = function(ev) {
+        var transcript = (ev.results[0] && ev.results[0][0]) ? ev.results[0][0].transcript : "";
+        document.getElementById("txtSpokenCheck").value = transcript;
+        evaluatePronunciation();
+      };
+      rec.onerror = function() {
+        showToast("Không nhận được âm thanh, hãy kiểm tra quyền micro hoặc tự nhập câu.");
+      };
+      rec.start();
+    } catch (e) {
+      showToast("Không thể mở micro lúc này.");
+    }
+  }
+
+  function evaluatePronunciation() {
+    var pack = getLangPack();
+    var target = pack.phrases[activePhraseIdx].target;
+    var spoken = document.getElementById("txtSpokenCheck").value;
+    var score = similarityScore(target, spoken);
+    var fb = document.getElementById("pronFeedback");
+    fb.className = score >= 60 ? "feedback ok" : "feedback warn";
+    fb.textContent = "Độ khớp phát âm: " + score + "% — Mẫu chuẩn: " + target;
+
+    var log = document.getElementById("lblPronHistory");
+    var entry = "[" + pack.name + "] " + score + "%: \"" + (spoken || "(trống)") + "\"";
+    log.textContent = entry + " | " + log.textContent;
+  }
+
+  function renderReading() {
+    var pack = getLangPack();
+    var r = pack.reading;
+    var wrap = document.getElementById("readingContainer");
+    var html =
+      '<div class="reading-box">' +
+        '<strong style="font-size:16px;color:var(--amber);">' + r.title + '</strong>' +
+        '<div class="reading-passage">' + r.text + '</div>' +
+        (showTranslation ? '<div style="font-size:13px;color:var(--mint);margin-bottom:10px;"><b>Dịch nghĩa:</b> ' + r.vi + '</div>' : '') +
+      '</div>';
+
+    for (var i = 0; i < r.questions.length; i++) {
+      var q = r.questions[i];
+      html += '<div class="q-item"><div style="font-weight:700;margin-bottom:6px;">' + q.q + '</div>';
+      for (var o = 0; o < q.opts.length; o++) {
+        html += '<label class="q-opt"><input type="radio" name="rdq_' + i + '" value="' + o + '"><span>' + q.opts[o] + '</span></label>';
+      }
+      html += '</div>';
+    }
+    html += '<button type="button" id="btnGradeReading" class="btn btn-mint">Chấm điểm đọc hiểu</button><div id="readFeedback" class="feedback"></div>';
+    wrap.innerHTML = html;
+
+    document.getElementById("btnGradeReading").addEventListener("click", function() {
+      var score = 0;
+      for (var i = 0; i < r.questions.length; i++) {
+        var picked = document.querySelector('input[name="rdq_' + i + '"]:checked');
+        if (!picked) {
+          showToast("Hãy chọn đáp án cho câu hỏi đọc hiểu số " + (i + 1));
+          return;
+        }
+        if (Number(picked.value) === r.questions[i].ans) score++;
+      }
+      var u = getCurrentUser();
+      u.readScoreByLang[memState.lang] = score + "/" + r.questions.length;
+      saveState();
+      syncStats();
+      var fb = document.getElementById("readFeedback");
+      fb.className = "feedback ok";
+      fb.textContent = "Bạn đạt " + score + " / " + r.questions.length + " câu đọc hiểu " + pack.name + ".";
+      showToast("Đã lưu điểm đọc hiểu: " + score + "/" + r.questions.length);
+    });
+  }
+
+  function renderWriting() {
+    var pack = getLangPack();
+    var u = getCurrentUser();
+    var doneArr = u.writeDoneByLang[memState.lang] || [];
+    var wrap = document.getElementById("writingContainer");
+    var html = "";
+
+    for (var i = 0; i < pack.writing.length; i++) {
+      var w = pack.writing[i];
+      var isDone = doneArr.indexOf(w.id) !== -1;
+      html +=
+        '<div class="phrase-card">' +
+          '<div class="phrase-top">' +
+            '<div>' +
+              '<strong>Bài ' + (i + 1) + ': ' + w.promptVi + '</strong>' +
+              '<div style="font-size:12px;color:var(--muted);">Gõ lại chính xác cụm câu bằng ' + pack.name + '</div>' +
+            '</div>' +
+            '<span class="badge" style="color:' + (isDone ? "var(--mint)" : "var(--amber)") + ';">' + (isDone ? "Đã hoàn thành" : "Chưa xong") + '</span>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">' +
+            '<input id="wr_inp_' + w.id + '" type="text" placeholder="Nhập câu tại đây..." style="flex:1;min-width:200px;">' +
+            '<button type="button" class="btn btn-sm btn-cyan btn-wr-hear" data-ans="' + encodeURIComponent(w.answer) + '">Nghe mẫu</button>' +
+            '<button type="button" class="btn btn-sm btn-mint btn-wr-check" data-id="' + w.id + '" data-ans="' + encodeURIComponent(w.answer) + '">Kiểm tra</button>' +
+          '</div>' +
+          '<div id="wr_fb_' + w.id + '" class="feedback"></div>' +
+        '</div>';
+    }
+    wrap.innerHTML = html;
+    document.getElementById("lblWriteProgress").textContent = "Hoàn thành: " + doneArr.length + " / " + pack.writing.length + " bài";
+
+    var hearBtns = wrap.querySelectorAll(".btn-wr-hear");
+    for (var h = 0; h < hearBtns.length; h++) {
+      hearBtns[h].addEventListener("click", function() {
+        speakText(decodeURIComponent(this.getAttribute("data-ans")));
+      });
+    }
+
+    var chkBtns = wrap.querySelectorAll(".btn-wr-check");
+    for (var c = 0; c < chkBtns.length; c++) {
+      chkBtns[c].addEventListener("click", function() {
+        var wid = this.getAttribute("data-id");
+        var expected = decodeURIComponent(this.getAttribute("data-ans"));
+        var userVal = document.getElementById("wr_inp_" + wid).value;
+        var fb = document.getElementById("wr_fb_" + wid);
+        var pct = similarityScore(expected, userVal);
+
+        if (pct >= 85) {
+          var curU = getCurrentUser();
+          if (!curU.writeDoneByLang[memState.lang]) curU.writeDoneByLang[memState.lang] = [];
+          if (curU.writeDoneByLang[memState.lang].indexOf(wid) === -1) {
+            curU.writeDoneByLang[memState.lang].push(wid);
+            saveState();
+            syncStats();
+          }
+          renderWriting();
+          var fbOk = document.getElementById("wr_fb_" + wid);
+          fbOk.className = "feedback ok";
+          fbOk.textContent = "Chính xác (" + pct + "%)! Đáp án: " + expected;
+        } else {
+          fb.className = "feedback warn";
+          fb.textContent = "Chưa khớp (" + pct + "%). Gợi ý đáp án: " + expected;
+        }
+      });
+    }
+  }
+
+  function renderQuiz() {
+    var pack = getLangPack();
+    var wrap = document.getElementById("quizContainer");
+    var html = "";
+    for (var i = 0; i < pack.quiz.length; i++) {
+      var q = pack.quiz[i];
+      html += '<div class="q-item"><div style="font-weight:700;margin-bottom:6px;">' + q.q + '</div>';
+      for (var o = 0; o < q.opts.length; o++) {
+        html += '<label class="q-opt"><input type="radio" name="lgq_' + i + '" value="' + o + '"><span>' + q.opts[o] + '</span></label>';
+      }
+      html += '</div>';
+    }
+    wrap.innerHTML = html;
+    document.getElementById("quizBanner").style.display = "none";
+  }
+
+  function gradeQuiz() {
+    var pack = getLangPack();
+    var score = 0;
+    for (var i = 0; i < pack.quiz.length; i++) {
+      var picked = document.querySelector('input[name="lgq_' + i + '"]:checked');
+      if (!picked) {
+        showToast("Hãy chọn đáp án câu " + (i + 1));
+        return;
+      }
+      if (Number(picked.value) === pack.quiz[i].ans) score++;
+    }
+    var banner = document.getElementById("quizBanner");
+    banner.style.display = "block";
+    banner.innerHTML = "<strong>Kết quả " + pack.name + ": " + score + " / " + pack.quiz.length + " câu đúng</strong>.";
+    showToast("Điểm trắc nghiệm: " + score + "/" + pack.quiz.length);
+  }
+
+  var sprintIdx = 0, sprintRunning = false, sprintStart = 0, sprintTimerId = null;
+
+  function pickSprintItem(idx) {
+    var pack = getLangPack();
+    sprintIdx = ((idx % pack.phrases.length) + pack.phrases.length) % pack.phrases.length;
+    var item = pack.phrases[sprintIdx];
+    document.getElementById("lblSprintPrompt").textContent = item.vi + " (" + item.ipa + ")";
+    document.getElementById("lblSprintAnswer").textContent = "Nhấn 'Nghe đáp án chuẩn' để xem & nghe câu đích";
+  }
+
+  function toggleSprintTimer() {
+    var clk = document.getElementById("lblSprintClock");
+    if (!sprintRunning) {
+      sprintRunning = true;
+      sprintStart = Date.now();
+      clk.classList.add("running");
+      if (sprintTimerId) clearInterval(sprintTimerId);
+      sprintTimerId = setInterval(function() {
+        if (sprintRunning) clk.textContent = ((Date.now() - sprintStart) / 1000).toFixed(2);
+      }, 45);
+    } else {
+      sprintRunning = false;
+      if (sprintTimerId) clearInterval(sprintTimerId);
+      var sec = Number(((Date.now() - sprintStart) / 1000).toFixed(2));
+      clk.classList.remove("running");
+      clk.textContent = sec.toFixed(2);
+      var u = getCurrentUser();
+      if (!u.sprintTimesByLang[memState.lang]) u.sprintTimesByLang[memState.lang] = [];
+      u.sprintTimesByLang[memState.lang].push(sec);
+      saveState();
+      syncStats();
+      pickSprintItem(sprintIdx + 1);
+      showToast("Đã ghi nhận lượt phản xạ: " + sec.toFixed(2) + "s");
+    }
+  }
+
+  function syncStats() {
+    var pack = getLangPack();
+    var u = getCurrentUser();
+    document.getElementById("stLang").textContent = pack.name;
+    document.getElementById("stRead").textContent = u.readScoreByLang[memState.lang] || "-";
+    var doneCount = (u.writeDoneByLang[memState.lang] || []).length;
+    document.getElementById("stWrite").textContent = doneCount + "/" + pack.writing.length;
+
+    var times = u.sprintTimesByLang[memState.lang] || [];
+    var bestStr = times.length ? (Math.min.apply(null, times).toFixed(2) + "s") : "-";
+    document.getElementById("stBest").textContent = bestStr;
+    document.getElementById("lblSprintBest").textContent = "Nhanh nhất: " + bestStr;
+    document.getElementById("lblSprintCount").textContent = "Số lượt: " + times.length;
+    document.getElementById("lblSprintHistory").textContent = times.length
+      ? times.slice().reverse().slice(0, 12).map(function(t) { return t.toFixed(2) + "s"; }).join("  ")
+      : "Chưa có lượt phản xạ nào.";
+
+    var sel = document.getElementById("selUser");
+    var opts = "";
+    for (var k in memState.users) {
+      if (memState.users.hasOwnProperty(k)) {
+        opts += '<option value="' + k + '"' + (k === u.name ? " selected" : "") + '>' + k + '</option>';
+      }
+    }
+    sel.innerHTML = opts;
+    document.getElementById("txtUserName").value = u.name;
+  }
+
+  function refreshAllForLanguage() {
+    activePhraseIdx = 0;
+    sprintIdx = 0;
+    document.getElementById("selLang").value = memState.lang;
+    setActivePhrase(0);
+    renderPhrases();
+    renderReading();
+    renderWriting();
+    renderQuiz();
+    pickSprintItem(0);
+    updateVoiceBadge();
+    syncStats();
+  }
+
+  function wireEvents() {
+    document.getElementById("btnUnlock").addEventListener("click", function() {
+      var val = document.getElementById("txtPass").value;
+      if (val === PASSCODE) {
+        memState.unlocked = true;
+        document.getElementById("lockOverlay").style.display = "none";
+        showToast("Đã mở khóa PolyGlot Studio");
+      } else {
+        document.getElementById("lblPassMsg").textContent = "Mật khẩu không đúng.";
+      }
+    });
+
+    document.getElementById("txtPass").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") document.getElementById("btnUnlock").click();
+    });
+
+    var navBtns = document.querySelectorAll("#navTabs .nav-btn");
+    for (var i = 0; i < navBtns.length; i++) {
+      navBtns[i].addEventListener("click", function() {
+        switchTab(this.getAttribute("data-tab"));
+      });
+    }
+
+    document.getElementById("selLang").addEventListener("change", function() {
+      memState.lang = this.value;
+      saveState();
+      refreshAllForLanguage();
+      showToast("Chuyển sang " + getLangPack().name);
+    });
+
+    document.getElementById("btnSaveUser").addEventListener("click", function() {
+      var nm = document.getElementById("txtUserName").value.trim();
+      if (!nm) return;
+      memState.currentUser = nm;
+      getCurrentUser();
+      saveState();
+      refreshAllForLanguage();
+      showToast("Đã lưu hồ sơ: " + nm);
+    });
+
+    document.getElementById("selUser").addEventListener("change", function() {
+      memState.currentUser = this.value;
+      saveState();
+      refreshAllForLanguage();
+    });
+
+    document.getElementById("selTopic").addEventListener("change", renderPhrases);
+
+    document.getElementById("btnSpeakActive").addEventListener("click", function() {
+      speakText(getLangPack().phrases[activePhraseIdx].target);
+    });
+    document.getElementById("btnSpeakSlow").addEventListener("click", function() {
+      speakText(getLangPack().phrases[activePhraseIdx].target, 0.72);
+    });
+    document.getElementById("btnRecordSpeak").addEventListener("click", startSpeechRecognition);
+    document.getElementById("btnNextPhrase").addEventListener("click", function() {
+      setActivePhrase(activePhraseIdx + 1);
+    });
+    document.getElementById("btnCheckPron").addEventListener("click", evaluatePronunciation);
+
+    document.getElementById("btnReadPassage").addEventListener("click", function() {
+      speakText(getLangPack().reading.text);
+    });
+    document.getElementById("btnToggleTrans").addEventListener("click", function() {
+      showTranslation = !showTranslation;
+      renderReading();
+    });
+
+    document.getElementById("btnGradeQuiz").addEventListener("click", gradeQuiz);
+    document.getElementById("btnResetQuiz").addEventListener("click", renderQuiz);
+
+    document.getElementById("btnNewSprint").addEventListener("click", function() {
+      pickSprintItem(sprintIdx + 1);
+    });
+    document.getElementById("btnHearSprint").addEventListener("click", function() {
+      var target = getLangPack().phrases[sprintIdx].target;
+      document.getElementById("lblSprintAnswer").textContent = "Đáp án chuẩn: " + target;
+      speakText(target);
+    });
+    document.getElementById("btnSprintToggle").addEventListener("click", toggleSprintTimer);
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = updateVoiceBadge;
+    }
+  }
+
+  loadState();
+  wireEvents();
+  refreshAllForLanguage();
+})();
+</script>
+</body>
+</html>
